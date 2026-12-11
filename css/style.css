@@ -1599,3 +1599,73 @@ img {
     .vista-solo-contador .frase-contador-contexto { margin-bottom: 25px; font-size: .8rem; }
     .vista-solo-contador .frase-contador-cierre { margin-top: 25px; font-size: 1.45rem; }
 }
+
+/* =========================================
+   19. AJUSTE DEL MODAL DE CARTAS EN MÓVILES
+   Optimizado para Safari y pantallas pequeñas
+========================================= */
+
+.carta-modal {
+    min-height: 100vh;
+    min-height: 100dvh;
+    align-items: center;
+    justify-content: center;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding:
+        max(16px, env(safe-area-inset-top))
+        12px
+        max(16px, env(safe-area-inset-bottom));
+}
+
+.carta-papel {
+    width: min(100%, 700px);
+    max-height: calc(100vh - 32px);
+    max-height: calc(100dvh - 32px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    margin: auto;
+    padding: 50px 45px 35px;
+}
+
+@media (max-width: 600px) {
+    .carta-modal {
+        align-items: flex-start;
+        padding:
+            max(12px, env(safe-area-inset-top))
+            12px
+            max(12px, env(safe-area-inset-bottom));
+    }
+
+    .carta-papel {
+        width: 100%;
+        max-height: calc(100vh - 24px);
+        max-height: calc(100dvh - 24px);
+        margin: 0 auto;
+        padding: 48px 22px 28px;
+        border-radius: 12px;
+    }
+
+    .carta-papel h3 {
+        margin: 15px 0 22px;
+        font-size: 2.1rem;
+        line-height: 1.15;
+    }
+
+    .carta-texto p {
+        margin: 14px 0;
+        font-size: .78rem;
+        line-height: 1.85;
+    }
+
+    .carta-firma {
+        margin: 25px 0;
+        font-size: 1.25rem;
+    }
+
+    .carta-papel .boton-principal {
+        margin-top: 10px;
+        margin-bottom: 5px;
+    }
+}
