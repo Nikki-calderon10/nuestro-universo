@@ -1601,56 +1601,60 @@ img {
 }
 
 /* =========================================
-   19. CORRECCIÓN DEL MODAL DE CARTAS EN MÓVILES
+   AJUSTE DE TAMAÑO DE CARTAS PARA MÓVILES
 ========================================= */
 
 @media (max-width: 600px) {
 
     .carta-modal {
-        display: flex;
-        justify-content: center;
-        align-items: flex-start;
-        overflow-x: hidden;
-        overflow-y: auto;
-        padding: 15px 12px;
-        -webkit-overflow-scrolling: touch;
+        padding: 10px;
+        align-items: center;
     }
 
     .carta-papel {
         width: 100%;
-        max-width: 500px;
-        max-height: none;
-        height: auto;
-        flex-shrink: 0;
-        overflow: visible;
-        margin: auto 0;
-        padding: 48px 22px 28px;
+        max-width: 380px;
+        max-height: 85vh;
+        overflow-y: auto;
+        padding: 35px 18px 22px;
+    }
+
+    .carta-decoracion {
+        font-size: 1.5rem;
+    }
+
+    .carta-etiqueta {
+        font-size: 0.55rem;
+        letter-spacing: 2px;
     }
 
     .carta-papel h3 {
-        margin: 18px 0 24px;
+        font-size: 1.45rem;
         line-height: 1.2;
-        overflow-wrap: break-word;
-    }
-
-    .carta-texto {
-        width: 100%;
+        margin: 12px 0 18px;
     }
 
     .carta-texto p {
-        margin: 15px 0;
-        line-height: 1.85;
-        overflow-wrap: break-word;
+        font-size: 0.78rem;
+        line-height: 1.65;
+        margin: 12px 0;
     }
 
     .carta-firma {
-        margin: 28px 0;
-        line-height: 1.4;
+        font-size: 1rem;
+        margin: 20px 0;
     }
 
     .carta-papel .boton-principal {
-        max-width: 100%;
+        font-size: 0.75rem;
+        padding: 11px 15px;
+        width: 100%;
         white-space: normal;
-        text-align: center;
+    }
+
+    .cerrar-carta {
+        font-size: 1.4rem;
+        top: 10px;
+        right: 14px;
     }
 }
