@@ -1,3 +1,4 @@
+
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap');
 
 /* =========================================
@@ -826,18 +827,21 @@ img {
     justify-content: center;
     align-items: center;
     overflow-y: auto;
-    padding: 25px;
-    background: #050617eF;
+    padding: 20px;
+    background: #050617ef;
     backdrop-filter: blur(10px);
     animation: aparecer .3s ease;
 }
 
 .carta-papel {
     position: relative;
+    display: flex;
+    flex-direction: column;
     width: min(100%, 700px);
     max-height: 90vh;
+    max-height: 90svh;
     overflow-y: auto;
-    padding: 55px 45px;
+    padding: 45px;
     border: 1px solid #e7c7d888;
     border-radius: 8px;
     background:
@@ -850,6 +854,7 @@ img {
 
 .cerrar-carta {
     position: absolute;
+    z-index: 2;
     top: 12px;
     right: 18px;
     width: 38px;
@@ -879,17 +884,23 @@ img {
     display: block;
     color: #986c8c;
     font-size: .65rem;
-    letter-spacing: 3px;
+    letter-spacing: 2px;
+    line-height: 1.6;
     text-align: center;
 }
 
 .carta-papel h3 {
-    margin: 20px 0 30px;
+    margin: 20px 0 25px;
     color: #62435d;
     font-family: 'Cormorant Garamond', serif;
     font-size: 2.5rem;
     font-weight: 500;
+    line-height: 1.2;
     text-align: center;
+}
+
+.carta-texto {
+    width: 100%;
 }
 
 .carta-texto p {
@@ -897,10 +908,12 @@ img {
     color: #5e4d61;
     font-size: .82rem;
     line-height: 2;
+    text-align: justify;
+    overflow-wrap: break-word;
 }
 
 .carta-firma {
-    margin: 35px 0;
+    margin: 25px 0;
     color: #986c8c;
     font-family: 'Cormorant Garamond', serif;
     font-size: 1.4rem;
@@ -909,6 +922,7 @@ img {
 
 .carta-papel .boton-principal {
     display: flex;
+    justify-content: center;
     margin: 0 auto;
 }
 
@@ -1247,33 +1261,68 @@ img {
         min-height: 210px;
     }
 
+    /* Cartas en móviles: medidas uniformes */
+
     .carta-modal {
         padding: 12px;
+        align-items: center;
     }
 
     .carta-papel {
-        max-height: 94vh;
-        padding: 45px 22px 30px;
+        width: 100%;
+        max-width: 420px;
+        max-height: 90vh;
+        max-height: 90svh;
+        overflow-y: auto;
+        padding: 42px 22px 25px;
+    }
+
+    .carta-decoracion {
+        font-size: 1.7rem;
+        margin-bottom: 10px;
+    }
+
+    .carta-etiqueta {
+        font-size: .58rem;
+        letter-spacing: 2px;
+        line-height: 1.5;
     }
 
     .carta-papel h3 {
-        font-size: 2rem;
+        margin: 15px 0 20px;
+        font-size: 1.8rem;
+        line-height: 1.2;
     }
 
     .carta-texto p {
-        font-size: .76rem;
-        line-height: 1.9;
+        margin: 12px 0;
+        font-size: .78rem;
+        line-height: 1.7;
     }
 
     .carta-firma {
-        font-size: 1.2rem;
+        margin: 20px 0;
+        font-size: 1.1rem;
+    }
+
+    .carta-papel .boton-principal {
+        width: 100%;
+        padding: 12px 15px;
+        font-size: .78rem;
+        white-space: normal;
+        text-align: center;
+    }
+
+    .cerrar-carta {
+        top: 8px;
+        right: 14px;
+        font-size: 1.5rem;
     }
 
     .contenido-otra {
         font-size: .8rem;
     }
 
-    /* Contador en móviles */
     .contador-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 12px;
@@ -1285,6 +1334,94 @@ img {
 
     .contador-unidad {
         padding: 18px 8px;
+    }
+
+    /* Carrusel de recuerdos */
+
+    .carrusel-recuerdos {
+        padding: 0 38px;
+    }
+
+    .foto-recuerdo-activa {
+        padding: 7px;
+    }
+
+    .foto-recuerdo-activa img {
+        height: 55vh;
+        min-height: 230px;
+    }
+
+    .control-recuerdo {
+        width: 36px;
+        height: 36px;
+        font-size: 1.6rem;
+    }
+
+    .frase-recuerdos {
+        font-size: 1.3rem;
+    }
+
+    /* Historia */
+
+    .linea-tiempo {
+        padding-left: 22px;
+    }
+
+    .linea-tiempo::before {
+        left: 6px;
+    }
+
+    .evento-tiempo::before {
+        left: -21px;
+    }
+
+    .momento-timeline {
+        gap: 10px;
+        padding: 14px 12px;
+    }
+
+    .icono-momento {
+        flex-basis: 30px;
+        font-size: 1.3rem;
+    }
+
+    .texto-momento strong {
+        font-size: 1.25rem;
+    }
+
+    .texto-momento small {
+        font-size: .68rem;
+    }
+
+    .detalle-momento {
+        padding: 15px;
+    }
+
+    .vista-solo-contador .contenido-otra {
+        margin: 45px auto;
+    }
+
+    .vista-solo-contador .contador-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .vista-solo-contador .contador-unidad {
+        padding: 23px 10px;
+    }
+
+    .vista-solo-contador .frase-contador-inicio {
+        font-size: 2rem;
+    }
+
+    .vista-solo-contador .frase-contador-contexto {
+        margin-bottom: 25px;
+        font-size: .8rem;
+    }
+
+    .vista-solo-contador .frase-contador-cierre {
+        margin-top: 25px;
+        font-size: 1.45rem;
     }
 }
 
@@ -1309,7 +1446,7 @@ img {
 
 .contador-amor {
     width: min(850px, 100%);
-    margin: 55px auto 35px;
+    margin: 20px auto 35px;
     padding: 38px 25px;
     border: 1px solid #f3b6d955;
     border-radius: 24px;
@@ -1328,7 +1465,7 @@ img {
 }
 
 .contador-amor h3 {
-    margin: 12px 0;
+    margin: 12px 0 25px;
     color: var(--rosa-claro);
     font-family: 'Cormorant Garamond', serif;
     font-size: clamp(2rem, 5vw, 2.8rem);
@@ -1386,15 +1523,16 @@ img {
 
 .contador-corazon {
     display: block;
-    margin-top: 18px;
+    margin-top: 0;
     color: var(--rosa);
     font-size: 1.5rem;
     animation: latido 2s ease-in-out infinite;
 }
 
 /* =========================================
-   AJUSTES: CARRUSEL DE RECUERDOS Y CONTADOR
+   19. CARRUSEL DE RECUERDOS
 ========================================= */
+
 .carrusel-recuerdos {
     position: relative;
     display: flex;
@@ -1404,6 +1542,7 @@ img {
     margin: 0 auto;
     padding: 0 58px;
 }
+
 .foto-recuerdo-activa {
     width: min(100%, 680px);
     margin: 0;
@@ -1414,6 +1553,7 @@ img {
     box-shadow: var(--sombra);
     animation: aparecer .45s ease;
 }
+
 .foto-recuerdo-activa img {
     width: 100%;
     height: min(62vh, 560px);
@@ -1422,6 +1562,7 @@ img {
     border-radius: 13px;
     background: #080b20;
 }
+
 .foto-recuerdo-activa figcaption {
     padding: 17px 8px 8px;
     color: var(--rosa-claro);
@@ -1429,6 +1570,7 @@ img {
     font-size: 1.45rem;
     text-align: center;
 }
+
 .control-recuerdo {
     position: absolute;
     z-index: 2;
@@ -1444,34 +1586,62 @@ img {
     transform: translateY(-50%);
     transition: var(--transicion);
 }
-.control-recuerdo:hover { background: #76518f; transform: translateY(-50%) scale(1.08); }
-.control-recuerdo.anterior { left: 0; }
-.control-recuerdo.siguiente { right: 0; }
-.indicadores-recuerdos { display:flex; justify-content:center; gap:12px; margin:22px auto; }
-.indicador-recuerdo { width:9px; height:9px; padding:0; border:0; border-radius:50%; background:#ffffff55; transition:var(--transicion); }
-.indicador-recuerdo.activo { width:27px; border-radius:10px; background:var(--rosa); }
-.frase-recuerdos { margin:25px auto 0; color:var(--dorado); font-family:'Cormorant Garamond',serif; font-size:1.55rem; text-align:center; }
-.contador-amor { margin-top:20px; }
-.contador-amor h3 { margin-bottom:25px; }
-.contador-corazon { margin-top:0; }
-@media (max-width:600px) {
-    .carrusel-recuerdos { padding:0 38px; }
-    .foto-recuerdo-activa { padding:7px; }
-    .foto-recuerdo-activa img { height:55vh; min-height:230px; }
-    .control-recuerdo { width:36px; height:36px; font-size:1.6rem; }
-    .frase-recuerdos { font-size:1.3rem; }
+
+.control-recuerdo:hover {
+    background: #76518f;
+    transform: translateY(-50%) scale(1.08);
 }
 
+.control-recuerdo.anterior {
+    left: 0;
+}
+
+.control-recuerdo.siguiente {
+    right: 0;
+}
+
+.indicadores-recuerdos {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 22px auto;
+}
+
+.indicador-recuerdo {
+    width: 9px;
+    height: 9px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #ffffff55;
+    transition: var(--transicion);
+}
+
+.indicador-recuerdo.activo {
+    width: 27px;
+    border-radius: 10px;
+    background: var(--rosa);
+}
+
+.frase-recuerdos {
+    margin: 25px auto 0;
+    color: var(--dorado);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.55rem;
+    text-align: center;
+}
 
 /* =========================================
-   HISTORIA Y VISTA LIMPIA DEL CONTADOR
+   20. HISTORIA Y LÍNEA DE TIEMPO
 ========================================= */
+
 .linea-tiempo {
     position: relative;
     width: min(850px, 100%);
     margin: 35px auto 0;
     padding: 0 0 10px 28px;
 }
+
 .linea-tiempo::before {
     content: "";
     position: absolute;
@@ -1481,7 +1651,12 @@ img {
     width: 2px;
     background: linear-gradient(var(--rosa), #a99af755);
 }
-.evento-tiempo { position: relative; margin: 0 0 25px; }
+
+.evento-tiempo {
+    position: relative;
+    margin: 0 0 25px;
+}
+
 .evento-tiempo::before {
     content: "";
     position: absolute;
@@ -1491,9 +1666,10 @@ img {
     height: 10px;
     border: 2px solid var(--rosa-claro);
     border-radius: 50%;
-    background: var(--fondo);
+    background: var(--azul-noche);
     box-shadow: 0 0 14px #f1a8c899;
 }
+
 .fecha-tiempo {
     display: block;
     margin: 0 0 9px 5px;
@@ -1502,6 +1678,7 @@ img {
     font-weight: 600;
     letter-spacing: 2px;
 }
+
 .momento-timeline {
     display: flex;
     align-items: center;
@@ -1516,15 +1693,43 @@ img {
     cursor: pointer;
     transition: var(--transicion);
 }
-.momento-timeline:hover, .momento-timeline[aria-expanded="true"] {
+
+.momento-timeline:hover,
+.momento-timeline[aria-expanded="true"] {
     border-color: #f1a8c899;
     box-shadow: 0 8px 28px #00000030, 0 0 18px #f1a8c822;
 }
-.icono-momento { flex: 0 0 38px; font-size: 1.55rem; text-align: center; }
-.texto-momento { display: grid; gap: 5px; flex: 1; }
-.texto-momento strong { color: var(--rosa-claro); font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; font-weight: 600; }
-.texto-momento small { color: var(--texto-suave); font-size: .75rem; line-height: 1.5; }
-.flecha-momento { color: var(--rosa); font-size: 1.35rem; }
+
+.icono-momento {
+    flex: 0 0 38px;
+    font-size: 1.55rem;
+    text-align: center;
+}
+
+.texto-momento {
+    display: grid;
+    gap: 5px;
+    flex: 1;
+}
+
+.texto-momento strong {
+    color: var(--rosa-claro);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.45rem;
+    font-weight: 600;
+}
+
+.texto-momento small {
+    color: var(--texto-suave);
+    font-size: .75rem;
+    line-height: 1.5;
+}
+
+.flecha-momento {
+    color: var(--rosa);
+    font-size: 1.35rem;
+}
+
 .detalle-momento {
     margin: 10px 0 0;
     padding: 18px 22px;
@@ -1533,34 +1738,75 @@ img {
     background: #ffffff08;
     animation: aparecer .3s ease;
 }
-.detalle-momento p { margin: 0 0 12px; color: var(--texto); font-size: .84rem; line-height: 1.85; }
-.detalle-momento p:last-child { margin-bottom: 0; }
-.introduccion-timeline { max-width: 700px; margin: 0 auto 28px; text-align: center; }
-.introduccion-timeline h3 { color: var(--rosa-claro); font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 500; }
-.introduccion-timeline p { color: var(--texto); line-height: 1.8; }
-.vista-solo-contador .titulo-vista { display: none; }
-.vista-solo-contador .contenido-otra { max-width: 850px; margin: 65px auto; }
-.vista-solo-contador .decoracion-otra { display: none; }
-.vista-solo-contador .contador-amor { margin: 0 auto; padding: 0; border: 0; background: transparent; box-shadow: none; }
-.vista-solo-contador .contador-grid { max-width: 850px; }
-.vista-solo-contador .contador-unidad { padding: 30px 14px; background: linear-gradient(145deg, #211b3d, #11152f); box-shadow: var(--sombra); }
-.vista-solo-contador .contador-corazon { display: none; }
-@media (max-width: 600px) {
-    .linea-tiempo { padding-left: 22px; }
-    .linea-tiempo::before { left: 6px; }
-    .evento-tiempo::before { left: -21px; }
-    .momento-timeline { gap: 10px; padding: 14px 12px; }
-    .icono-momento { flex-basis: 30px; font-size: 1.3rem; }
-    .texto-momento strong { font-size: 1.25rem; }
-    .texto-momento small { font-size: .68rem; }
-    .detalle-momento { padding: 15px; }
-    .vista-solo-contador .contenido-otra { margin: 45px auto; }
-    .vista-solo-contador .contador-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    .vista-solo-contador .contador-unidad { padding: 23px 10px; }
+
+.detalle-momento p {
+    margin: 0 0 12px;
+    color: var(--texto);
+    font-size: .84rem;
+    line-height: 1.85;
 }
 
+.detalle-momento p:last-child {
+    margin-bottom: 0;
+}
 
-/* Frases que acompañan el contador de nuestro tiempo juntas */
+.introduccion-timeline {
+    max-width: 700px;
+    margin: 0 auto 28px;
+    text-align: center;
+}
+
+.introduccion-timeline h3 {
+    color: var(--rosa-claro);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 500;
+}
+
+.introduccion-timeline p {
+    color: var(--texto);
+    line-height: 1.8;
+}
+
+/* =========================================
+   21. VISTA LIMPIA DEL CONTADOR
+========================================= */
+
+.vista-solo-contador .titulo-vista {
+    display: none;
+}
+
+.vista-solo-contador .contenido-otra {
+    max-width: 850px;
+    margin: 65px auto;
+}
+
+.vista-solo-contador .decoracion-otra {
+    display: none;
+}
+
+.vista-solo-contador .contador-amor {
+    margin: 0 auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.vista-solo-contador .contador-grid {
+    max-width: 850px;
+}
+
+.vista-solo-contador .contador-unidad {
+    padding: 30px 14px;
+    background: linear-gradient(145deg, #211b3d, #11152f);
+    box-shadow: var(--sombra);
+}
+
+.vista-solo-contador .contador-corazon {
+    display: none;
+}
+
 .vista-solo-contador .frase-contador-inicio {
     margin: 0 auto 8px;
     color: var(--rosa-claro);
@@ -1571,10 +1817,12 @@ img {
     text-align: center;
     text-shadow: 0 0 22px #f1a8c833;
 }
+
 .vista-solo-contador .frase-contador-inicio span,
 .vista-solo-contador .frase-contador-cierre span {
     color: var(--rosa);
 }
+
 .vista-solo-contador .frase-contador-contexto {
     max-width: 620px;
     margin: 0 auto 34px;
@@ -1583,6 +1831,7 @@ img {
     line-height: 1.8;
     text-align: center;
 }
+
 .vista-solo-contador .frase-contador-cierre {
     max-width: 690px;
     margin: 32px auto 0;
@@ -1593,68 +1842,4 @@ img {
     line-height: 1.5;
     text-align: center;
     text-shadow: 0 0 18px #f1a8c822;
-}
-@media (max-width: 600px) {
-    .vista-solo-contador .frase-contador-inicio { font-size: 2rem; }
-    .vista-solo-contador .frase-contador-contexto { margin-bottom: 25px; font-size: .8rem; }
-    .vista-solo-contador .frase-contador-cierre { margin-top: 25px; font-size: 1.45rem; }
-}
-
-/* =========================================
-   AJUSTE DE TAMAÑO DE CARTAS PARA MÓVILES
-========================================= */
-
-@media (max-width: 600px) {
-
-    .carta-modal {
-        padding: 10px;
-        align-items: center;
-    }
-
-    .carta-papel {
-        width: 100%;
-        max-width: 380px;
-        max-height: 85vh;
-        overflow-y: auto;
-        padding: 35px 18px 22px;
-    }
-
-    .carta-decoracion {
-        font-size: 1.5rem;
-    }
-
-    .carta-etiqueta {
-        font-size: 0.55rem;
-        letter-spacing: 2px;
-    }
-
-    .carta-papel h3 {
-        font-size: 1.45rem;
-        line-height: 1.2;
-        margin: 12px 0 18px;
-    }
-
-    .carta-texto p {
-        font-size: 0.78rem;
-        line-height: 1.65;
-        margin: 12px 0;
-    }
-
-    .carta-firma {
-        font-size: 1rem;
-        margin: 20px 0;
-    }
-
-    .carta-papel .boton-principal {
-        font-size: 0.75rem;
-        padding: 11px 15px;
-        width: 100%;
-        white-space: normal;
-    }
-
-    .cerrar-carta {
-        font-size: 1.4rem;
-        top: 10px;
-        right: 14px;
-    }
 }
